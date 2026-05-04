@@ -3,20 +3,27 @@ import pandas as pd
 import os
 from PIL import Image
 
-# --- [비밀번호 자물쇠 코드 시작] ---
-st.title("🔒 윤리는 권선생 기출 검색기 (교내용)")
+# --- [비밀번호 자물쇠 코드 시작 (담백한 버전)] ---
+if "logged_in" not in st.session_state:
+    st.session_state["logged_in"] = False
 
-# 학생이 암호를 입력하는 칸 만들기 (type="password"는 글자를 ***로 가려줍니다)
-password = st.text_input("접속 암호를 입력하세요:", type="password")
-
-# 스트림릿 금고(secrets)에 저장된 암호와 비교하기
-if password != st.secrets["my_password"]:
-    if password: # 암호를 쳤는데 틀렸을 경우 경고문 출력
-        st.error("암호가 틀렸습니다. 권선생님께 다시 확인해주세요.")
-    st.stop() # 암호가 맞을 때까지 아래 코드는 실행하지 않고 여기서 멈춥니다!
+if not st.session_state["logged_in"]:
+    # 크고 진한 title 대신, 작고 옅은 caption 사용
+    st.caption("생활과윤리 평가원 기출검색기")
+    
+    # 안내 문구 단순화
+    password = st.text_input("접속번호를 입력하세요.", type="password")
+    
+    if password == st.secrets["my_password"]:
+        st.session_state["logged_in"] = True
+        st.rerun() 
+    elif password:
+        # 에러 문구도 담백하게 수정
+        st.error("접속번호가 일치하지 않습니다.")
+        
+    st.stop() 
 # --- [비밀번호 자물쇠 코드 끝] ---
 
-# (이 아래부터는 선생님이 원래 작성하셨던 검색기 코드가 그대로 이어지면 됩니다!)
 # 페이지 기본 설정
 st.set_page_config(
     page_title="수능 생윤 기출문제 검색기",
